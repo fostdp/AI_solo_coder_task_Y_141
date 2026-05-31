@@ -1,0 +1,189 @@
+:root {
+  --bg: #06121f;
+  --panel: #0d2338;
+  --panel2: #14324d;
+  --accent: #3bd4ff;
+  --accent2: #ffd166;
+  --good: #4ade80;
+  --warn: #ef4444;
+  --text: #e6f1ff;
+  --muted: #9bb0c8;
+  --border: #1f4a6d;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(ellipse at top, #0a2a45 0%, #020814 80%);
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: linear-gradient(180deg, rgba(10,40,70,0.9), rgba(5,20,40,0.7));
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(59,212,255,0.4);
+}
+
+.status { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+
+.btn {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.btn:hover { background: #1b4770; border-color: var(--accent); }
+.btn-primary { background: #0d5c8a; border-color: var(--accent); }
+.btn-primary:hover { background: #117ab3; }
+.btn-warn { border-color: #7a2a2a; color: #ffb3b3; }
+.btn-warn:hover { background: #5a1d1d; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.canvas-wrap {
+  position: relative;
+  background: #02111f;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(59,212,255,0.08);
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 600;
+  background: linear-gradient(180deg, #062947 0%, #02182b 55%, #010814 100%);
+}
+
+.hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(6,20,36,0.75);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  min-width: 180px;
+  backdrop-filter: blur(6px);
+}
+
+.hud-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+}
+.hud-row span { color: var(--muted); }
+.hud-row b { color: var(--accent); font-weight: 600; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 18px 20px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+.panel h2 {
+  margin: 14px 0 8px;
+  font-size: 14px;
+  color: var(--accent2);
+  border-left: 3px solid var(--accent2);
+  padding-left: 8px;
+  letter-spacing: 1px;
+}
+.panel h2:first-child { margin-top: 0; }
+
+.ctrl { margin-bottom: 12px; }
+.ctrl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.ctrl label span { color: var(--accent); font-weight: 600; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0d3552, #1a5580);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--accent);
+  border: 2px solid #fff;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+
+.records { margin-top: 8px; }
+.records table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+.records th, .records td {
+  padding: 4px 4px;
+  text-align: center;
+  border-bottom: 1px solid #173756;
+}
+.records th { color: var(--accent2); }
+.records td { color: var(--muted); }
+.records tbody tr:hover td { background: rgba(59,212,255,0.05); color: var(--text); }
+
+.records .btn { width: 48%; margin-right: 2%; }
+.records .btn:last-child { margin-right: 0; }
+
+.tips {
+  padding: 10px 24px 18px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .panel { max-height: none; }
+}

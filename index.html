@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>风力辅助船舶推进模拟</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>⛵ 风力辅助船舶推进模拟</h1>
+    <div class="status">
+      <span id="status-text">准备启航</span>
+      <button id="pause-btn" class="btn">暂停</button>
+      <button id="reset-btn" class="btn btn-warn">重置</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-wrap">
+      <canvas id="scene" width="960" height="600"></canvas>
+      <div class="hud">
+        <div class="hud-row"><span>航速</span><b id="hud-speed">0.0 kn</b></div>
+        <div class="hud-row"><span>航向</span><b id="hud-heading">0°</b></div>
+        <div class="hud-row"><span>帆角</span><b id="hud-sail">0°</b></div>
+        <div class="hud-row"><span>横倾角</span><b id="hud-heel">0°</b></div>
+        <div class="hud-row"><span>风力推力</span><b id="hud-thrust">0 kN</b></div>
+        <div class="hud-row"><span>基线油耗</span><b id="hud-basefuel">0 L/h</b></div>
+        <div class="hud-row"><span>实际油耗</span><b id="hud-realfuel">0 L/h</b></div>
+        <div class="hud-row"><span>节油率</span><b id="hud-fuel">0.0%</b></div>
+        <div class="hud-row"><span>累计节油</span><b id="hud-total">0 L</b></div>
+        <div class="hud-row"><span>得分</span><b id="hud-score">0</b></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>航行参数</h2>
+
+      <div class="ctrl">
+        <label>帆角 (相对船体) <span id="val-sail">0°</span></label>
+        <input id="sail" type="range" min="-90" max="90" step="1" value="0" />
+      </div>
+
+      <div class="ctrl">
+        <label>航向 <span id="val-heading">0°</span></label>
+        <input id="heading" type="range" min="0" max="359" step="1" value="45" />
+      </div>
+
+      <div class="ctrl">
+        <label>主机功率 <span id="val-engine">50%</span></label>
+        <input id="engine" type="range" min="0" max="100" step="1" value="50" />
+      </div>
+
+      <h2>风况</h2>
+      <div class="ctrl">
+        <label>风速 (节) <span id="val-windspd">15</span></label>
+        <input id="windspd" type="range" min="0" max="40" step="1" value="15" />
+      </div>
+      <div class="ctrl">
+        <label>风向 (真北) <span id="val-winddir">90°</span></label>
+        <input id="winddir" type="range" min="0" max="359" step="1" value="90" />
+      </div>
+
+      <h2>航迹记录</h2>
+      <div class="records">
+        <table id="records-table">
+          <thead>
+            <tr><th>时间</th><th>航向</th><th>帆角</th><th>横倾</th><th>风速</th><th>基线(L/h)</th><th>实际(L/h)</th><th>节油率</th><th>累计(L)</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button id="save-btn" class="btn btn-primary">保存记录</button>
+        <button id="clear-btn" class="btn btn-warn">清空记录</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="tips">
+    提示：将帆角设置为 风向相对航向 角度的一半 附近可获得最大升力；顶风(0°)时几乎无效，侧顺风(90°~150°)效率最高。
+  </footer>
+
+  <script src="physicsEngine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
